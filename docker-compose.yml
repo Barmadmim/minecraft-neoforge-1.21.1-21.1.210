@@ -1,0 +1,22 @@
+services:
+  neoforge:
+    build: .
+    container_name: neoforge-auto
+    restart: unless-stopped
+    ports:
+      - "25565:25565"
+    volumes:
+      - ./data:/server
+      - ./mods:/server/mods
+      - ./config:/server/config
+    environment:
+      - TZ=America/Bogota
+      - NGROK_AUTHTOKEN=TU_TOKEN_AQUI
+    tty: true
+    stdin_open: true
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 4G

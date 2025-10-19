@@ -1,0 +1,6 @@
+version: "2"
+authtoken: ${NGROK_AUTHTOKEN}
+tunnels:
+  minecraft:
+    proto: tcp
+    addr: 25565
